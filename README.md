@@ -6,7 +6,7 @@
 - [The Rust Ecosystem](#the-rust-ecosystem)
 - [Rust Information](#rust-information)
     - [An example of print formatting](#an-example-of-print-formatting)
-        - [Format specifiers in prinln! macro](#format-specifiers-in-prinln-macro)
+        - [Format specifiers in println! macro](#format-specifiers-in-prinln-macro)
 - [Datatypes](#datatypes)
     - [An example](#an-example)
         - [`Arrays` have to follow the below rules:](#arrays-have-to-follow-the-below-rules)
@@ -79,7 +79,7 @@
 
 <!-- markdown-toc end -->
 # Rust
-`Rust` is a general purpose programming language with emphasis on reliability, performance, type safety, concurrency and memory safety. Few of the features which makes it stand along with languages like `C` and `C++` are:
+`Rust` is a general purpose programming language with emphasis on reliability, performance, type safety, concurrency and memory safety. Few of the features which makes it stand along with systems languages like `C` and `C++` are:
 + Memory Safety
 + Type Safety
 + Modern Tooling
@@ -89,33 +89,33 @@
 A few domains where `rust` can excel are:
 + Systems Programming
 + Embedded Systems
-+ Cubersecurity
++ Cyber Security
 + Finance & High Frequency Trading
 + Mission Critical Systems
 
-The core motto of `rust` is that, it is impossible to write memory unsafe code. It does not have the concept of `null pointer` and uses an intelligent borrow and scope model for dynamic deallocation of unused objects and memory automatically without any intervention from the programmer.
+The core motto of `rust` is that, it is impossible to write memory unsafe code. It does not have the concept of a `null pointer` and uses an intelligent borrow and scope model for dynamic deallocation of unused objects and memory automatically without any intervention from the programmer.
 
 # The Rust Ecosystem
 The Rust ecosystem consists of many tools, of which the main ones are:
 
 - `rustc`: the Rust compiler which turns `.rs` files into `binaries` and other intermediate formats.
 - `cargo`: the Rust dependency manager and build tool.
-- `rustup`: the Rust toolchain installer and updater. It is used to install and update `rustc` and `cargo` when new versions of Rust are released.
+- `rustup`: the Rust tool-chain installer and updater. It is used to install and update `rustc` and `cargo` when new versions of Rust are released.
 
 Here are the current versions:
 
 ```bash
 λ rustc --version
-rustc 1.92.0 (ded5c06cf 2025-12-08)
+rustc 1.101.0 (4fe83d837 2026-12-22)
 
 λ cargo --version
-cargo 1.92.0 (344c4567c 2025-10-21)
+cargo 1.101.0 (6b5fa4792 2026-12-16)
 ```
 
 # Rust Information
 
 In `Rust` variables are also called as `bindings`.
-`Rust` provides type safety via static typing and the variable bindings are declared using the `let` keyword as shown here:
+`Rust` provides type safety via __static typing__ and the variable bindings are declared using the `let` keyword as shown here:
 
 ```rust
 fn main() {
@@ -124,26 +124,28 @@ fn main() {
 }
 ```
 
-The `!` at the end of the `println` indicates that it is a *macro* and not a *function*. `Macros` are a part of the Rust standard library.
+The `!` at the end of the `println` indicates that it is a *macro* and not a *function*.
+`Macros` are a part of the Rust's standard library.
 
-In `Rust` `\u` is used to specify a unicode code point. The number within the braces `{221E}` is the hexadecimal representation of the unicode code point like the one here `∞`
+In `Rust` `\u` is used to specify a Unicode code point. The number within the braces `{221E}` is the hexadecimal representation of the Unicode code point like the one shown here `∞`
+
 ```rust
 /// Unicode character handling
 let c = '©';
 println!("{:X}", c as i32);
-// This prints => A9
+// This prints in Hex format => A9
 
 let cp = '\u{00A9}';
 println!("{}", cp);
-// This prints => ©
+// This prints in Unicode format => ©
 ```
 
 Handling `unicode` characters:
 ```rust
-// playing with unicode
-let ka_in_telugu = '\u{C15}';
+// playing with Unicode
+let ka_in_telugu  = '\u{C15}';
 let ka_in_kannada = '\u{C95}';
-let ka_in_hindi = '\u{915}';
+let ka_in_hindi   = '\u{915}';
 let ka_in_chinese = '\u{5f00}';
 
 println!("{}\n{}\n{}\n{}", ka_in_telugu, ka_in_kannada, ka_in_hindi, ka_in_chinese);
@@ -164,7 +166,7 @@ let z = (65..91).collect::<Vec<u8>>().iter().map(|x| *x as char).collect::<Vec<c
 println!("{:#?}", z);
 ```
 
-This way of providing the type in `collect()` using `::<>` explicitly is called `TurboFish` syntax where type is specified directly with the `collect()` method.
+This way of providing the type in `collect()` using `::<>` syntax is explicitly called as `TurboFish` syntax, where the `type` is specified directly with the `collect()` method.
 The above will print the below character vector:
 
 ```bash
@@ -203,6 +205,10 @@ Another example for `TurboFish` syntax using a lazy collection is:
 (1..).take(10).into_iter().map(|x| x.to_string()).collect::<Vec<String>>()
 
 // ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]
+
+(65..).take(26).collect::<Vec<u8>>().iter().map(|c| *c as char).collect::<Vec<char>>()
+
+// ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z']
 ```
 
 For printing multiple times:
@@ -233,8 +239,8 @@ The above will print:
 ANJANEYA---------------HANUMAN
 ```
 
-### Format specifiers in prinln! macro
-In the previous example, we used `format` specification within the `printlon!` macro and they are defined as below:
+### Format specifiers in the println! macro
+In the previous example, we used `format` specification within the `println!` macro and they are defined as below:
 
 ```rust
 // Default alignment: Left Aligns the argument within the specified width
@@ -268,24 +274,24 @@ sampath
 ====sampath====
 ```
 
-# Datatypes
+# Data types in Rust
 Data types are a fundamental programming concept that determines the kind of data that can be stored and manipulated within a program. `Rust` is a statically typed language and hence, the compiler must know what are the types of each variable during compile time. This feature enables the `Rust` compiler to check and enforce type safety, reducing many kinds of errors and ensuring that operations on variables are valid as per their types.
 
 `Rust` has two main categories of types:
 
-`Scalar` types and `Compound` or `Aggregate` types. `Scalar` types represent a single value, and `Compound` types  group multiple values into one type representing a collection of values.
+`Scalar` types and `Compound` or `Aggregate` types. While `Scalar` types represent a single value, the `Compound` types  group multiple values into one type representing a collection of values.
 
-The following are the primitive data types (built-in data types) available in `Rust`.
+The following are the primitive data types (_built-in data types_) available in `Rust`.
 
-1. `Booleans`: `bool`, which can have the values **true** or **false**. It is `8` bits wide.
-2. `Integers`: `i8, i16, i32, i64, i128, u8, u16, u32, u64, u128` which are _signed_ and _unsigned_ integers of different sizes along with `isize` and `usize`. The `isize` and `usize` are the width of a pointer.
-3. `Floating-point` numbers: `f32` and `f64`, which are _single-precision_ and _double-precision_ floating-point numbers, respectively.
-4. `Characters`: `char`, which represents a single Unicode character. It is `32` bits wide.
-5. `Strings`: `&str` and `String`, which represent a sequence of Unicode characters.
-6. `Arrays`: `[T; N]`, which represent a fixed-size array of `N` elements each of type `T`.
-7. `Slices`: `[T] and &[T]`, which represent a variable-size sequence of elements of type `T`.
-8. `Tuples`: `(T1, T2, ..., Tn)`, which represent a fixed-size sequence of elements of different types.
-9. `Unit type`: `()`, which represents an empty tuple and is used when no value is needed.
+1. `Booleans`               : `bool`, which can have the values **true** or **false**. It is `8` bits wide.
+2. `Integers`               : `i8, i16, i32, i64, i128, u8, u16, u32, u64, u128` which are _signed_ and _unsigned_ integers of different sizes along with `isize` and `usize`. The `isize` and `usize` are the width of a pointer.
+3. `Floating-point` numbers : `f32` and `f64`, which are _single-precision_ and _double-precision_ floating-point numbers, respectively.
+4. `Characters`             : `char`, which represents a single Unicode character. It is `32` bits wide.
+5. `Strings`                : `&str` and `String`, which represent a sequence of Unicode characters.
+6. `Arrays`                 : `[T; N]`, which represent a fixed-size array of `N` elements each of type `T`.
+7. `Slices`                 : `[T] and &[T]`, which represent a variable-size sequence of elements of type `T`.
+8. `Tuples`                 : `(T1, T2, ..., Tn)`, which represent a fixed-size sequence of elements of different types.
+9. `Unit type`              : `()`, which represents an empty tuple and is used when no value is needed.
 
 > [!ATTENTION]
 > *`isize` and `usize` types*:
@@ -302,18 +308,19 @@ functions without `a -> ...` implicitly have return type as `()`, these are equi
 fn long() -> () {}
 
 // above and below are same
+// both do not return any meaningful value
 
 fn short() {}
 ```
 
-If a semicolon `;` is used at the end, it discard(s) the result of the expression at the end of a block, making the expression (and thus the block) evaluate to `()`. For example,
+If a semicolon `;` is used at the end, it discard(s) the result of the expression at the end of the block, making the expression (and thus the block) evaluate to `()`. For example,
 
 ```rust
 fn returns_i64() -> i64 {
     1i64
 }
 
-/// this returns a Unit type as semicolon is present
+/// this will returns a Unit type if semicolon is present
 fn returns_unit() {
     1i64;
 }
@@ -322,7 +329,7 @@ let is_i64 = {
     returns_i64()
 };
 
-/// the value has a Unit type
+/// this has its type value as a Unit type () due to semicolon
 let is_unit = {
     returns_i64();
 };
@@ -330,7 +337,7 @@ let is_unit = {
 
 ## An example
 Write a Rust program which takes the time of the day in terms of seconds
-as integers and converts that into `24-hour` time format `(HH:MM:SS)`.
+as integers and convert that into `24-hour` time format `(HH:MM:SS)`.
 
 ```rust
 // Expected Output:
@@ -375,9 +382,9 @@ fn div_rem(a: u32, b: u32) -> (u32, u32) {
 
 
 ## Copy types
-One of the simplest types in `Rust` are the `Copy` types. They live on the `stack` and compiler is aware of the size. These types are easy to copy, so the compiler always copies their data when we send such types to any function. Also `Copy` types are very small and can be easy to get copied.
+One of the simplest types in `Rust` are the `Copy` types. They live on the `Stack` and compiler is aware of the size. These types are easy to **copy**, so the compiler always copies their data when we send such types to any function. Also `Copy` types are very small and can be easy to get copied.
 
-`Ownership` does not affect such types. Types which are not of `Copy` type are always **moved** like the `String`, `Vec` and other `Complex` data types. These complex data types allocate memory on the Heap.
+`Ownership` does not affect such types. Types which are not of `Copy` type are always **moved** like the `String`, `Vec` and other `Complex` data types. These complex data types allocate memory on the `Heap`.
 
 > `Copy` types include `integers`, `floats`, `booleans`, `char` and others.
 > `Move` types include complex data types like `String` and 'Vec'.
@@ -441,7 +448,7 @@ struct Point {
 
 fn main() {
     let p1 = Point {x: 1, y: 2};
-    let p2 = p1; // Here, p1 us moved to p2
+    let p2 = p1; // Here, p1 is moved to p2 and is out of scope from here
     println!("p1: {:#?}, p2: {:#?}", p1, p2);
 }
 ```
@@ -611,14 +618,14 @@ fn main() {
 Here, every separate file and folder makes it's own module and the format shown is appropriate for large projects, but has some confusing moving parts.
 
 # Memory Management
-Memory safety is the property of a program where memory pointers used always point to valid memory, i.e. allocated and of the correct type/size. Memory safety is a correctness issue; a memory unsafe program may crash or produce nondeterministic output depending on the bug.
+Memory safety is the property of a program where memory pointers used always point to valid memory, i.e. allocated and of the correct type/size. Memory safety is a correctness issue; a memory unsafe program may crash or produce *non-deterministic* output depending on the bug.
 
-In practice, this means that there are languages that allow us to write “memory unsafe” code, in the sense that it’s fairly easy to introduce bugs. Some of those bugs are:
+In practice, this means that there are languages that allow us to write "memory unsafe" code, in the sense that it’s fairly easy to introduce bugs. Some of those bugs are:
 
 + Dangling pointers: Pointers that point to invalid data (this will make more sense once we look at how data is stored in memory).
-+ Double frees: Trying to free the same memory location twice, which can lead to “undefined behaviour”.
++ Double frees: Trying to free the same memory location twice, which can lead to "undefined behaviour".
 
-To illustrate the concept of a dangling pointer, let’s take a look at the following `C++` code and how it is represented in memory:
+To illustrate the concept of a dangling pointer, let’s take a look at the following `C++` code and see how it is represented in memory:
 
 ```cpp
 std::string s = "Have a nice day";
@@ -660,11 +667,9 @@ In other words, the `std::string` owns its buffer. When the program destroys thi
 
 However, it’s totally possible to create other pointer objects to a character living inside that same buffer which won’t get destroyed as automatically, leaving them invalid after the string has been destroyed, and there we have it - a `dangling pointer!`. Such issues will not occur in `Garbage Collected` languages like `go, python, javascript` etc.
 
->`Rust` does not come with *garbage collection*, instead, it solves the issue of guaranteeing memory safety using `ownership` and `borrowing`. When we say that `Rust` comes with memory safety, we refer to the fact that, by default, `Rust’s` compiler doesn’t even allow us to write code that is not memory safe.
-
+>`Rust` does not have any *garbage collection* nor does it allow to perform _GC_ explicitly. Instead, it solves the problem of guaranteeing memory safety using concepts called `ownership` and `borrowing`. When we say that `Rust` comes with memory safety, we refer to the fact that, by default, `Rust’s` compiler doesn't even allow us to write code that is not memory safe.
 
 The three different parts of the computer memory are:
-
 > [!NOTE]
 > **Computer Memory**
 > `Stack`:
@@ -872,20 +877,20 @@ Here are the main points which distinguish between *Methods* and *Associated fun
 
 
 # Ownership, Borrowing & Lifetimes
-These are the *3* closely connected concepts in `Rust` and almost **90%** of difficulty associated with`Rust` language is attributed to these. `Rust` wants to minimise unexpected updates to the data which will eliminate majority of bugs.
+These are the *3* closely connected concepts in `Rust` and almost **90%** of difficulty associated with `Rust` language is attributed to these. `Rust` wants to minimise unexpected updates to the data which will eliminate majority of bugs and to achieve this, the `Rust` compiler enforces these `3` concepts and their corresponding rules, ensuring that the code is safe from __data race__ conditions and other memory related bugs. When these rules are followed, we will be able to write safer and more efficient code that takes advantage of `Rust's` ownership system.
 
-The `Rust` compiler enforces these concepts and corresponding rules, ensuring that the code is safe from __data race__ conditions and other memory related bugs. When these rules are followed, we will be able to write safer and more efficient code that takes advantage of `Rust's` ownership system.
+> [!NOTE]
+> All of Rust's primitive/scalar types are listed below
+>       `int`,
+>       `bool`,
+>       `float`,
+>       `char`,
+>       `string literal` etc., are all stored in the `Stack memory`.
 
-> [!NOTE] All of Rust's primitive/scalar types are listed below
-> `int`,
-> `bool`,
-> `float`,
-> `char`,
-> `string literal` etc., are all stored in the `Stack memory`.
-
-> [!NOTE] All of `Rust's` complex types:
-> `String`,
-> `Box` etc., are all stored into `Heap memory`.
+> [!NOTE]
+> All of `Rust's` complex types:
+>       `String`,
+>       `Box` etc., are all stored into `Heap memory`.
 
 
 ## Ownership
@@ -906,12 +911,12 @@ A few rules governing the `ownership` system are:
 
 In `Rust` the memory is automatically returned once the variable that owns it goes out of scope. When a variable goes out of scope `Rust` calls a special method `drop()`, that is implemented on the specific type. This function is responsible for cleaning up memory for that type.
 
-An example:
+An example makes this clear:
 
 ```rust
 fn greet() {
-  let s = "Hello!".to_string();
-  println!("{}", s);    // `s` is dropped here
+  let s = "Hello!".to_string(); // declare variable `s`
+  println!("{}", s);            // `s` is dropped here
 }
 ```
 
@@ -1037,24 +1042,25 @@ This creates a tree structure of data where every value is owned by a single var
 	// s1 and s2 are pointing to the same data
 	// as data isn't copied.
 	//
-	// s1's ownership is moved to s2. s1 no longer valid
+	// s1's ownership is moved to `s2`. `s1` is no longer valid
 	let s2 = s1;
 
-	println!("{}, world!", s1); // Won't compile s1 not valid
+	println!("{}, world!", s1); // Won't compile now as `s1` is not valid any more
 ```
 
-`Rust` moves values to their new owner when doing things like value assignment or passing values to functions. This is a very important concept as it affects how we write code in `Rust`.
+>[!SUMMARY] Move Semantics
+> `Rust` moves values to their new owner when doing things like value assignment or passing values to functions.
+> This is a very important concept as it affects how we write code in `Rust`.
 
 ### Variables and Data Interacting with Clone
-It is possible to do deep copy with the `clone()` method.
+It is possible to do a _deep copy_ using `clone()` method.
 
 ```rust
 	let s1 = String::from("hello");
 	let s2 = s1.clone();
 
-	println!("s1 = {}, s2 = {}", s1, s2);
+	println!("s1 = {}, s2 = {}", s1, s2); // both `s` and `s2` are valid here
 ```
-
 
 ### Ownership and Functions
 `Ownership` is also move in function parameters:
@@ -1063,13 +1069,13 @@ It is possible to do deep copy with the `clone()` method.
 fn main() {
     let s = String::from("hello");  // s comes into scope
 
-    takes_ownership(s);             // s's value moves into the function...
-                                    // ... and so is no longer valid here
+    takes_ownership(s);             // `s` value moves into the function now
+                                    // and hence is no longer valid from here
 
-    let x = 5;                      // x comes into scope
+    let x = 5;                      // `x` comes into scope
 
-    makes_copy(x);                  // x would move into the function,
-                                    // but i32 is Copy, so it's okay to still
+    makes_copy(x);                  // `x` would move into the function,
+                                    // but `i32` is Copy and hence okay to still
                                     // use x afterward
 
 	// This won't compile as the ownership is moved
@@ -1078,12 +1084,12 @@ fn main() {
 } // Here, x goes out of scope, then s. But because s's value was moved, nothing
   // special happens.
 
-fn takes_ownership(some_string: String) { // some_string comes into scope
+fn takes_ownership(some_string: String) {   // some_string comes into scope
     println!("{}", some_string);
 } // Here, some_string goes out of scope and `drop` is called. The backing
   // memory is freed.
 
-fn makes_copy(some_integer: i32) { // some_integer comes into scope
+fn makes_copy(some_integer: i32) {          // some_integer comes into scope
     println!("{}", some_integer);
 } // Here, some_integer goes out of scope. Nothing special happens.
 ```
@@ -1122,7 +1128,7 @@ fn takes_and_gives_back(a_string: String) -> String { // a_string comes into sco
 ```
 
 ### Note
-It should be noted that _`primitive` types in `Rust` have special behavior. These implement the `Copy` trait by default_. Types implementing `Copy` trait are duplicated at times that would otherwise be illegal. Formally, `primitive` types are said to possess `copy` semantics, whereas all other types have `move` semantics.
+It should be noted that the `primitive` types in `Rust` have a special behavior, as all these implement the `Copy` trait by default.
 Hence, the below code will work
 
 ```rust
@@ -1156,37 +1162,33 @@ fn main () {
 ```
 Types implementing `Copy` are duplicated at times that would otherwise be illegal. Formally, `Primitive types` are said to possess `copy` semantics, whereas all other types have `move` semantics.
 
-
 ## Borrowing
-After `Ownership`, the next important concept to understamd is `Borrowing`.
+After `Ownership`, the next important concept to understand is `Borrowing`.
 Consider the below code snippet:
 
 ```rust
 let x = vec![1, 2, 3, 4, 5];
-let y = x;                  // here ownership of x is moved to y
+let y = x;                  // here ownership of `x` is moved to `y`
 ```
+In this example, the `Ownership` of the vector `x` is moved to `y`, and `x` can no longer be used. However, what if we want to use `x` after we've assigned it to `y`? This is where the concept of `Borrowing` comes into the picture. `Borrowing` is a way of giving temporary access to a value without transferring the `Ownership` completely.
 
-In this example, the `Ownership` of the vector `x` is moved to `y`, and `x` can no longer be used. However, what if we want to use `x` after we've assigned it to `y`? This is where the concept of `Borrowing` comes in. `Borrowing` is a way of giving temporary access to a value without transferring the `Ownership`.
-
-`Borrowing` in `Rust` is achieved through _references_, which are _pointers_ to values that are _borrowed_. A _reference_ is denoted by the symbol `&`, followed by the type of the value being referenced. For example:
+`Borrowing` in `Rust` is achieved through _references_, which are _pointers_ to values that are _borrowed_. A _reference_ is denoted with the symbol `&`, followed by the type of the value being referenced. For example:
 
 ```rust
 let x = vec![1, 2, 3, 4, 5];
-let y = &x;                 // here y is a reference to x
+let y = &x;                 // here `y` is a reference to `x`
 ```
 
-In the example, `y` is a reference to the `x` and the reference `y` can be used to access the vector's elements without transferring `ownership`. However, `y` can't modify the vector because it's an *immutable reference*. To create a *mutable reference*, `&mut` syntax has to be used as below:
+In the example, `y` is a reference to the `x` and the reference `y` can be used to access the vector's elements without transferring `ownership`. However, `y` can't modify the vector because it's an *immutable reference*. In order to create a *mutable reference*, `&mut` syntax has to be used to explicitly express the intention of mutating the value associated with the variable as shown below:
 
 ```rust
 let x = vec![1, 2, 3, 4, 5];
-let y = &mut x;             // here y is a mutable reference to x
+let y = &mut x;             // here `y` is a mutable reference to `x`
 ```
-
 Now, reference `y` can be used to modify the vector's elements without transferring `ownership` as `y` is a mutable reference to `x`.
 
-
 ### Borrowing rules
-While `Borrowing` is a powerful feature in `Rust`, it comes with a set of rules which must be followed to ensure memory safety and avoid data races. These rules include the following:
+While `Borrowing` is a powerful feature in `Rust`, it comes with a set of rules which must be followed to ensure memory safety and avoid unintentional data race conditions. These rules are defined in following section:
 
 > [!NOTE] Borrowing Rules
 > 1. Each resource can only have one mutable reference or any number of immutable
@@ -1231,33 +1233,34 @@ Below is a violation to *rule no.2*:
 >     let mut x = 5;
 >     let y = &x;
 >
->     x += 1;             // error: can't modify x while it's borrowed
+>     x += 1;           // error: can't modify variable `x` while it's borrowed
+>                       // this is a violation to rule no. 2
 >     println!("{}", y);
 > }
 > ```
 
 The `Rust` compiler enforces these rules during compile time, ensuring that the code is safe from data races and other memory related bugs.
 
-### Some pointers about Move
+### Some pointers about Move semantics
 Below are some of the points to keep in mind while understanding `move` in `Rust`.
 
 > [!IMPORTANT]: Move semantics
 > 1. Ownership of a value can be transferred between variables or functions
 >    using the move  semantics. When move happens, the  previous owner will
 >    no longer  be able to access  the value. This prevents  issues such as
->    use-after-free bugs that can occur in other programming languages.
+>    use after free bugs that can occur in other programming languages.
 >
-> 2. Move  happens with  Heap-allocated data  types like  String, Vec,  and
+> 2. Move  happens with  Heap allocated data  types like  String, Vec,  and
 >    other complex types that allocate memory on the heap.
 >
-> 3. Move  doesn’t apply  to  primitive data  types  like integer,  char,
->    float,  bool and  other  simple Stack-based  data  types because  they
->    implement the Copy trait.
+> 3. Move  doesn't apply to  primitive data  types  like `integer`,  `char`,
+>    `float`,  `bool` and  other  simple Stack based  data  types because  they
+>    implement the `Copy` trait by default.
 >
-> 4. Types that are composed only of  other types that implement Copy trait
->    are also automatically considered Copy.  For example, i32 and bool are
->    both Copy, so a struct containing  only i32 and bool fields would also
->    be Copy.
+> 4. Types that are composed only of  other types that implement `Copy` trait
+>    are also automatically considered `Copy`. For example, `i32` and `bool` are
+>    both `Copy`, so a `struct` containing  only `i32` and `bool` fields would also
+>    be `Copy`.
 
 ### Some pointers about Copy
 The below pointers will help understand `Copy` better.
@@ -1277,9 +1280,9 @@ There is another concept called `Generic Lifetimes` which refer to the extra syn
 
 Essentially, the `lifetime` system tracks the lifespan of every value, ensuring that references do not outlive their intended lifetime and preventing issues, such as dangling pointers/references and memory leaks.
 
->[!IMPORTANT]
+>[!IMPORTANT] Lifetime Rules
 > The following are the rules which govern `Lifetime` system:
-> 1) When an owner  goes out of scope, the value owned by  it is dropped to help cleanup and reclaim the memory.
+> 1) When an owner  goes out of scope, the value owned by it is dropped to help cleanup and reclaim the memory.
 > 2) There can't be references to a value when its owner goes out of scope.
 > 3) References to a value can't outlive the value they refer to.
 
@@ -1311,11 +1314,10 @@ x = 3200, y = 1600
 
 Here, `struct Path` is defined with two fields:
 
-`point_x` and `point_y`,
+`point_x` and `point_y` which references an `i32` type.
 
-which references an `i32` type.
-
-The `i32` value (or type) represents a signed integer with value range of `-2147483648` to `2147483647`. The lifetime `'a` specifies that the reference must live at least as long as the instance of the `struct`.
+The `i32` value (or type) represents a signed integer with value in the range of `-2147483648` to `2147483647`.
+The lifetime `'a` specifies that the reference must live at least as long as the instance of the `struct`.
 
 The below example which is similar to earlier will fail:
 
@@ -1345,7 +1347,7 @@ The below example which is similar to earlier will fail:
 > |     - `temp` dropped here while still borrowed
 > ```
 
-In this example, the compiler detects an error when the lifetime reference of `temp` goes out of scope. This error prevents the further use of `p_y` in the program because the value of temp has already been dropped. The issue arises because `p_y` is assigned a borrowed reference, `&temp`, which cannot exist outside the scope of `p_y`. This error occurs due to the mismatched lifetimes.
+In this example, the compiler detects an error when the lifetime reference of `temp` goes out of scope. This error prevents the further use of `p_y` in the program because the value of `temp` has already been dropped. The issue arises because `p_y` is assigned a borrowed reference, `&temp` which cannot exist outside the scope of `p_y`. This error occurs due to the mismatched lifetimes.
 
 And here is the modified version of the code that works:
 
@@ -1455,28 +1457,27 @@ Omitting lifetime annotations is referred to as `elision`.
 
 While reading documentation about *lifetime annotations*, we might see the below as a portion of speech which needs to be understood.
 
-| Statement                             | Inference                             |
-|---------------------------------------|---------------------------------------|
-| I `removed` the lifetime annotations  | I `elided` the lifetime `annotations` |
-| We can remove the `annotations`       | We can `elide` the `annotations`      |
-| Think about removal of `annotations`  | Think about `elision` of `annotations`|
+| Statement                              | Inference                             |
+|----------------------------------------|---------------------------------------|
+| I `removed` the lifetime annotations   | I `elided` the lifetime `annotations` |
+| We can remove the `annotations`        | We can `elide` the `annotations`      |
+| Think about removal of `annotations`   | Think about `elision` of `annotations`|
 
 
->[!NOTE]
-> Rules of lifetime elision:
->+ The first  rule of lifetime  elision is  specifically for input  lifetimes. Each
->  parameter that is a reference gets its own lifetime parameter.
->+ If there is  exactly one input lifetime parameter, that  lifetime is assigned to
->  all the output lifetime parameters.
->+ If there are multiple  input lifetime parameters, but one of  them is `&self` or
->  `&mut self` as a part of a method, the lifetime of `self` is assigned to all the
->  output lifetime parameters.
+>[!NOTE] Rules of lifetime elision:
+> + The first  rule of lifetime  elision is  specifically for input  lifetimes. Each
+>   parameter that is a reference gets its own lifetime parameter.
+> + If there is  exactly one input lifetime parameter, that  lifetime is assigned to
+>   all the output lifetime parameters.
+> + If there are multiple  input lifetime parameters, but one of  them is `&self` or
+>   `&mut self` as a part of a method, the lifetime of `self` is assigned to all the
+>   output lifetime parameters.
 
 
 ## Note on using Function arguments
 The following pointers serve as rough guidelines to help decide on the type of function arguments:
 
->1. Need to store the argument somewhere?
+>1. Need to store the arguments somewhere?
 >   Favour taking `Ownership` (receive a value)
 >2. Need to do a calculation with the value?
 >   Favor receiving a `Read Only` reference
@@ -1546,7 +1547,8 @@ enum Option<T> {
     None,
 }
 ```
-It is typically used for the cases where a value might or might not exist. It has two variants `Some` and `None` and it has to be pattern matched in order to extract the value.
+It is typically used for the cases where a value might or might not exist.
+It has two variants `Some` and `None` and it has to be pattern matched in order to extract the value.
 
 Similar to `Option` there is another type called `Result` which can be used to find whether an operation might succeed or maybe not.
 
@@ -1572,7 +1574,7 @@ pub type Result<T> = Result<T, Error>
 + The `std::io::Result` is a type alias for the standard `Result` type in `rust`,
   with the error type fixed to `std::io::Error`. The purpose of this type alias
   is to make it easier to work with `Result` values which may return `I/O` errors.
-  
+
 + If we are returning an error of type `std::io::Error` we can either use the
   standard `Result<T, E>` type or the `std::io::Result<T>` type. Both types are
   essentially the same with the only difference being the _error_ type.
@@ -1645,7 +1647,6 @@ Error kind: NotFound
 Error details: Os { code: 2, kind: NotFound, message: "No such file or directory" }
 ```
 
-
 Usually pattern matching is used on the results to return a valid value for such types, but a shorthand operator `?` can be used instead to avoid boiler plate code. It is also called as **try-operator**.
 
 #### The try-operator `?`
@@ -1667,11 +1668,10 @@ let mut file = File::create("foo.txt");
  // behavior or incorrect results.
 ```
 
-
 The behavior of `?` here depends on whether this function returns a successful result or an error result:
 
 - If it is a `success`, it unwraps the `Result` to get the `success` value inside. The value is assigned to the variable `file`.
-- If the result is an `error`, the `error` is NOT assigned to the variable `file`. `Error` is returned by the function to the caller. If you are inside `main()` and `?` returns `error`, this `error` message will be printed on the terminal
+- If the result is an `error`, the `error` is NOT assigned to the variable `file`. `Error` is returned by the function to the caller. If you are inside `main()` and `?` returns `error`, this `error` message will be printed to the terminal
 
 Using `?` is sugar coating to the below code.
 
@@ -1679,10 +1679,10 @@ Using `?` is sugar coating to the below code.
 let mut file = match File::create("foo.txt") {
         Err(why) => panic!("couldn't create {}: {}", display, why),
         Ok(file) => file,
-    };
+};
 ```
 
-Another small code snippet to demo the use of `From::from()` before this question mark:
+Another small code snippet to demonstrate the usage of `From::from()` before this question mark:
 
 ```rust
 fn _parse(str: &str) -> Result<i32, &str> {
@@ -1716,8 +1716,8 @@ fn parse(str: &str) -> Result<(), String> {
 
 Another example of handling errors using the `?` operator:
 
-Here the `?` operator for handling the `Result` type will:
 > [!HINT] The ? operator
+> Here, the `?` operator for handling the `Result` type will:
 > + Give what is present inside the `Result` if it is `Ok`
 > + Pass the error back if it is `Err` (which is called early return)
 
@@ -1725,9 +1725,9 @@ Here the `?` operator for handling the `Result` type will:
 use std::num::ParseIntError;
 
 fn parse_and_log_str(input: &str) -> Result<i32, ParseIntError> {
-    // Using ? operator to handle Result
+    // Using ? Operator to handle Result
     let parsed_number = input.parse::<i32>()?;
-    println!("Number paesed successfully into {parsed_number:#?}");
+    println!("Number parsed successfully into {parsed_number:#?}");
     Ok(parsed_number)
 }
 
@@ -1744,20 +1744,19 @@ fn main() {
 When run, it returns below:
 ```bash
 Result: Err(ParseIntError { kind: InvalidDigit })
-Number paesed successfully into 7
+Number parsed successfully into 7
 Result: Ok(7)
-Number paesed successfully into 8
+Number parsed successfully into 8
 Result: Ok(8)
 Result: Err(ParseIntError { kind: InvalidDigit })
 Result: Err(ParseIntError { kind: InvalidDigit })
-Number paesed successfully into 9999
+Number parsed successfully into 9999
 Result: Ok(9999)
 ```
 
 > [!ATTENTION] Other usage of `?`
 > The `?` operator works with `Option` type as well, although the
 > majority of the time we see it used to handle a `Result` type.
-
 
 # Strings in Rust
 `String` handling mechanism in `rust` is a bit different from other languages, due to `rust's` focus on systems level programming. `Strings` are re-sizeable data structures and any time we have a data structure of variable size, things can get tricky. That said, `Rust’s` strings also work differently than in some other systems languages like `C`.
@@ -1802,7 +1801,6 @@ There are multiple ways of creating a string literal as under:
 > `String::from("data here")`   - For `String` that takes text and creates string.
 > `"data here".to_string()`     - For `&str` that makes it into a `String`.
 > `format!` macro               - For creating a string without printing.
-
 
 ```rust
 // Creating an empty string
@@ -1869,8 +1867,7 @@ So, essentially below snippet can be replaced
 let color = String::from("red");
 let color_ref = &color;
 ```
-
-with
+with below fragment
 
 ```rust
 let color = "red"; // This is an `&str` or a string literal but not a `String`
@@ -1905,7 +1902,7 @@ The two ways we can see `&str` are:
 >   will last for the  whole life of the program as it is  written directly into the
 >   **binary**. It  will have  the type  `&'static string`  with the  string literals
 >   having a lifetime called `static`.
->   
+>
 >2) `Borrowed  str`: This  one  is the  regular `&str`  form  without the  `'static`
 >   lifetime  specifier. If  we have  a `String`  and pass  a reference  to it  (_an
 >   `&String`_), `rust` will  convert it to an `&str` when  needed. This is possible
@@ -2062,8 +2059,8 @@ Rust provides three ways to iterate over collections
 
 Each of these methods have different ownership semantics which affects how the original collection can be used afterward.
 
-| Method        | Description                                                                            |
-|---------------|----------------------------------------------------------------------------------------|
+|  Method       | Description                                                                            |
+|:-------------:|:--------------------------------------------------------------------------------------:|
 | `iter()`      | The iterator will give a *read-only* reference to each element                         |
 | `iter_mut()`  | The iterator will give a *mutable* reference to each element                           |
 | `into_iter()` | The iterator will give *ownership* of each element unless called in `ref` to a `vector`|
@@ -2072,7 +2069,7 @@ Each of these methods have different ownership semantics which affects how the o
 Understanding the differences between these methods is important for writing correct and efficient `Rust` code.
 
 | *Method*      | *Yields*  | *Ownership*       | *Collection After*    |
-|---------------|-----------|-------------------|-----------------------|
+|:-------------:|:----------|:------------------|:----------------------|
 | `iter()`      | `&T`      | _BORROWS_         | _STILL USABLE_        |
 | `iter_mut()`  | `&mut T`  | _MUTABLY BORROWS_ | _STILL USABLE_        |
 | `into_iter()` | `T`       | _CONSUMES_        | _UNUSABLE_            |
@@ -2171,7 +2168,7 @@ example using `closure`
 // 5: f
 ```
 
-example using `zip`:
+Example using `zip`:
 ```rust
 use std::collections::HashMap;
 
@@ -2268,20 +2265,20 @@ fn main() {
     for n in less_than_four {
         println!("{:?}", n);
     }
-    
+
     // using iter()
     let strs1 = vec!["eagles".to_string(), "tomatoes".to_string(), "rust".to_string(), "ant".to_string()];
     let fstr1 = strs1.iter().filter(|s| s.len() <= 4);
-    
+
     for s in fstr1 {
         println!("{:?}", s);
     }
-    
+
     // using into_iter() to consume original
     // strs2 will not be valid after this...
     let strs2 = vec!["eagles".to_string(), "tomatoes".to_string(), "rust".to_string(), "ant".to_string()];
     let fstr2 = strs2.into_iter().filter(|s| s.len() > 4);
-    
+
     for s in fstr2 {
         println!("{:?}", s);
     }
@@ -2406,7 +2403,6 @@ The above will throw an error:
 
 In such cases, we can use the `ref` keyword as mentioned in earlier section.
 
-
 # Inferior Mutability
 In `Rust` there is a way to safely change values inside a `struct` without qualifying the `struct` itself as `mut`. It has four ways to allow some safe mutability inside of something which is _immutable_.
 
@@ -2420,7 +2416,8 @@ The abbreviation `Cow` stands for "Clone On Write" and is an `enum` of convenien
 
 Since it is an `enum`, it has few values associated with it; which are the two states of the `enum`:
 
-> [!NOTE] 2 states of `Cow`
+> [!NOTE]
+> *2 states of `Cow`*
 > + `Borrowed`
 > + `Owned`
 
@@ -2437,7 +2434,8 @@ where
 }
 ```
 
-> [!IMPORTANT] Breaking down the above definition of `Cow`:
+> [!IMPORTANT]
+> _Breaking down the above definition of `Cow`_:
 > `Cow` is an `enum` consisting of two parameters
 > - A lifetime parameter `'a` and
 > - A type parameter `B`
@@ -2590,12 +2588,12 @@ called again as the environment has been consumed.
 ```rust
 fn main() {
     let msg = "FnOnce()".to_string();
-    
+
     let closure_fn_once = || {
         let _ = format!("Dropped {} here", msg);
         msg
     };
-    
+
     println!("First Call {}", closure_fn_once());       // line:9  Works!
     println!("Subsequent Call {}", closure_fn_once());  // line:10 Fails!
 }
@@ -2645,12 +2643,12 @@ It has to be noted that, here the closure can modify the variable.
 ```rust
 fn main() {
     let mut msg = "FnMut()".to_string();
-    
+
     let mut closure_fn_mut = || {
         msg += " updated";
         format!("{}", msg)
     };
-    
+
     println!("{} once", closure_fn_mut());              // called here
     println!("{} again", closure_fn_mut());             // can be called again
     println!("{} multiple times", closure_fn_mut());    // can be called multiple times...
@@ -2678,11 +2676,11 @@ The example demonstrates that the `closure` captures a variable by `reference`, 
 ```rust
 fn main() {
     let msg = String::from("Fn()");
-    
+
     let closure_fn = || {
         format!("{} called", msg)
     };
-    
+
     println!("{} once", closure_fn());              // called here
     println!("{} again", closure_fn());             // can be called again
     println!("{} multiple times", closure_fn());    // can be called multiple times...
@@ -2728,10 +2726,10 @@ fn call_fn_mut<F: FnMut() -> i32>(mut f: F) {
 fn main() {
     let x = 3;
     let closure = || x * 2;     // Closure Implements Fn by default
-    
+
     println!("{}", closure());  // Can be called any number of times
     println!("{}", closure());
-    
+
     call_fn(&closure);          // passing Fn - No Problem
     call_fn_mut(&closure);      // passing Fn for FnMut - satisfies (1)
 }
@@ -2763,10 +2761,10 @@ fn main() {
         x *= 2;     // value mutated here
         x
     };
-    
+
     println!("{}", closure());
     println!("{}", closure());
-    
+
     // This call now fails because FnMut cannot be passed for Fn
     // call_fn(&mut closure);   // This call now fails because FnMut cannot be passed for Fn
     call_fn_mut(&mut closure);  // This works as closure is an FnMut
@@ -2794,9 +2792,9 @@ fn main() {
     // variables type of this closure is fn(i32) -> i32
     // We are opting for function pointer type fn here
     let multiply = |x| x * x;
-    
+
     let result = apply(multiply, 5);
-    
+
     println!("{}", result);
 }
 ```
@@ -2812,9 +2810,9 @@ fn main() {
     let y = 6;
     // This closure is now immutably using the environment
     let multiply = |x| x * y;
-    
+
     let result = apply(multiply, 5);
-    
+
     println!("{}", result);
 }
 ```
@@ -2827,7 +2825,7 @@ error[E0308]: mismatched types
    |
  9 |     let multiply = |x| x * y;
    |                    --- the found closure
-10 |     
+10 |
 11 |     let result = apply(multiply, 5);
    |                  ----- ^^^^^^^^ expected fn pointer, found closure
    |                  |
@@ -3002,7 +3000,7 @@ struct MyStruct {
 fn main() {
     let y = 8;  // this will be on stack
     let closure = Box::new(move |x| x * y); // consuming the environment immutably
-    
+
     let ms = MyStruct {
         val: 89,
         action: closure,
@@ -3021,11 +3019,11 @@ The below code demonstrates exactly that:
 ```rust
 fn main() {
     let y = 9;
-    
+
     // below closures are capturing environment
     let c1 = |x| x + y;     // identically looking closure
     let c2 = |x| x + y;     // identically looking closure
-    
+
     let vec_of_closures = vec![c1, c2];
     println!("{}", vec_of_closures[0](5));
 }
@@ -3055,11 +3053,11 @@ To make it work, we have to provide `Box` type for the closures as below:
 
 fn main() {
     let y = 9;
-    
+
     // below closures are capturing environment
     let c1: Box<dyn Fn(i32) -> i32> = Box::new(|x| x + y);
     let c2: Box<dyn Fn(i32) -> i32> = Box::new(|x| x + y);
-    
+
     let vec_of_closures = vec![c1, c2];
     println!("{}", vec_of_closures[0](11));
 }
@@ -3120,7 +3118,7 @@ macro_rules! a_macro {
 >    + a `transcriber` describing the syntax that will replace a successfully matched invocation.
 > 3. `macros` can expand to _expressions_, _statements_, _items_
 >    (including traits, impls, and foreign items), types, or patterns.
-   
+
 Here is the standard format of a declarative macro matching these rules:
 
 ```bash
@@ -3129,7 +3127,7 @@ macro_rules! <macro_name> {
     (<first_matcher_rule>) => {
         <first_transcriber_rule>
     };
-    
+
     // rule 2
     (second_matcher_rule>) => {
         <second_transcriber_rule>
@@ -3249,7 +3247,7 @@ fn main() {
 While the `macro_rules!` cover most of the use cases, for more complex and advanced use cases there are _procedural macros_ available. These are separate crates that receive `Rust` code as input and produce new code as output. They power some of the popular libraries like `Serde` and `Tokio`.
 
 ```text
-       
+
        Declarative Macros          Procedural Macros
        (macro_rules!)              (proc-macro crates)
             |                            |
@@ -3265,7 +3263,7 @@ While the `macro_rules!` cover most of the use cases, for more complex and advan
               Simple patterns   Derive macros
               Code generation   Attributes
               DSLs              Complex transforms
-       
+
 ```
 
 For debugging the `macros` we can use certain `cargo` commands as below:
