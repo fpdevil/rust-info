@@ -375,7 +375,7 @@ fn div_rem(a: u32, b: u32) -> (u32, u32) {
 
 ### `Arrays` have to follow the below rules:
 
-> [!TLDR]
+> [!NOTE]
 > **Array rules:**
 > Array holds fixed number of elements and all the elements should be of same data type.
 > Once declared, Arrays cannot change their size and size should be known at compile time.
@@ -1048,7 +1048,8 @@ This creates a tree structure of data where every value is owned by a single var
 	println!("{}, world!", s1); // Won't compile now as `s1` is not valid any more
 ```
 
->[!SUMMARY] Move Semantics
+>[!CAUTION]
+> *Move Semantics*
 > `Rust` moves values to their new owner when doing things like value assignment or passing values to functions.
 > This is a very important concept as it affects how we write code in `Rust`.
 
@@ -1190,7 +1191,8 @@ Now, reference `y` can be used to modify the vector's elements without transferr
 ### Borrowing rules
 While `Borrowing` is a powerful feature in `Rust`, it comes with a set of rules which must be followed to ensure memory safety and avoid unintentional data race conditions. These rules are defined in following section:
 
-> [!NOTE] Borrowing Rules
+> [!NOTE]
+> **Borrowing Rules**
 > 1. Each resource can only have one mutable reference or any number of immutable
 >    (read only) references at a time.
 > 2. You cannot move or modify a value while a reference to the value exists.
@@ -1211,7 +1213,8 @@ The distinction between `shared` and `mutable` references can be understood as e
 #### Violations
 Below is a violation to *rule no. 4*:
 
-> [!WARNING] Violation of rule no 4
+> [!WARNING]
+> *Violation of rule no 4*
 > ```rust
 > fn main() {
 >     let mut x = vec![1, 2, 3, 4, 5];
@@ -1227,7 +1230,8 @@ Below is a violation to *rule no. 4*:
 
 Below is a violation to *rule no.2*:
 
-> [!WARNING] Violation of rule no. 2
+> [!WARNING]
+> *Violation of rule no. 2*
 > ```rust
 > fn main() {
 >     let mut x = 5;
@@ -1244,7 +1248,8 @@ The `Rust` compiler enforces these rules during compile time, ensuring that the 
 ### Some pointers about Move semantics
 Below are some of the points to keep in mind while understanding `move` in `Rust`.
 
-> [!IMPORTANT]: Move semantics
+> [!IMPORTANT]
+> *Move semantics*
 > 1. Ownership of a value can be transferred between variables or functions
 >    using the move  semantics. When move happens, the  previous owner will
 >    no longer  be able to access  the value. This prevents  issues such as
@@ -1265,7 +1270,8 @@ Below are some of the points to keep in mind while understanding `move` in `Rust
 ### Some pointers about Copy
 The below pointers will help understand `Copy` better.
 
-> [!IMPORTANT]: Copy semantics
+> [!IMPORTANT]
+> *Copy semantics*
 > 1. When ownership of a variable is copied, a new variable is created that
 >    is a complete copy of the original variable, including its data.
 >
@@ -1280,7 +1286,8 @@ There is another concept called `Generic Lifetimes` which refer to the extra syn
 
 Essentially, the `lifetime` system tracks the lifespan of every value, ensuring that references do not outlive their intended lifetime and preventing issues, such as dangling pointers/references and memory leaks.
 
->[!IMPORTANT] Lifetime Rules
+>[!IMPORTANT]
+> *Lifetime Rules*
 > The following are the rules which govern `Lifetime` system:
 > 1) When an owner  goes out of scope, the value owned by it is dropped to help cleanup and reclaim the memory.
 > 2) There can't be references to a value when its owner goes out of scope.
@@ -1321,7 +1328,8 @@ The lifetime `'a` specifies that the reference must live at least as long as the
 
 The below example which is similar to earlier will fail:
 
-> [!FAILURE] This code will fail
+> [!CAUTION]
+> *This code will fail*
 > ```rust
 >     …
 > fn main() {
@@ -1335,7 +1343,8 @@ The below example which is similar to earlier will fail:
 > }
 > ```
 
-> [!ERROR] Error message from the above
+> [!CAUTION]
+> *Error message from the above*
 > ```bash
 > |
 > |     let p_y = {
@@ -1464,7 +1473,8 @@ While reading documentation about *lifetime annotations*, we might see the below
 | Think about removal of `annotations`   | Think about `elision` of `annotations`|
 
 
->[!NOTE] Rules of lifetime elision:
+>[!NOTE]
+> **Rules of lifetime elision:**
 > + The first  rule of lifetime  elision is  specifically for input  lifetimes. Each
 >   parameter that is a reference gets its own lifetime parameter.
 > + If there is  exactly one input lifetime parameter, that  lifetime is assigned to
@@ -1716,7 +1726,8 @@ fn parse(str: &str) -> Result<(), String> {
 
 Another example of handling errors using the `?` operator:
 
-> [!HINT] The ? operator
+> [!TIP]
+> **The ? operator**
 > Here, the `?` operator for handling the `Result` type will:
 > + Give what is present inside the `Result` if it is `Ok`
 > + Pass the error back if it is `Err` (which is called early return)
@@ -1754,7 +1765,8 @@ Number parsed successfully into 9999
 Result: Ok(9999)
 ```
 
-> [!ATTENTION] Other usage of `?`
+> [!IMPORTANT]
+> **Other usage of `?`**
 > The `?` operator works with `Option` type as well, although the
 > majority of the time we see it used to handle a `Result` type.
 
@@ -1779,7 +1791,8 @@ our compiled  program, and  exists for  the entire duration  it runs.  The `gree
 binding is a reference to this statically allocated string.
 _Any function expecting a string slice will also accept a string literal._
 
-> [!NOTE] Note about str
+> [!NOTE]
+> **Note about str**
 > Note that you normally cannot access an `str` directly, but only via `&str` reference.
 > This is because `str` is an `unsized` type requiring additional runtime information
 > to be usable.
@@ -2395,7 +2408,7 @@ fn main() {
 ```
 
 The above will throw an error:
-> [!ERROR]
+> [!CAUTION]
 > This gives  error because  the my_date  tuple  was partially
 > moved  within   the  match  statement.  The   first  element
 > was  moved  to  ‘day’   and  consumed,  making  the_date
