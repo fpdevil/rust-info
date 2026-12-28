@@ -293,9 +293,8 @@ The following are the primitive data types (_built-in data types_) available in 
 8. `Tuples`                 : `(T1, T2, ..., Tn)`, which represent a fixed-size sequence of elements of different types.
 9. `Unit type`              : `()`, which represents an empty tuple and is used when no value is needed.
 
-> [!ATTENTION]
->
-> *`isize` and `usize` types*:
+> [!TIP]
+> *`isize` and `usize` types*
 > `isize` and `usize` are platform dependent with their size being `4` bytes on `32-bit`
 > platforms and `8` bytes on `64-bit` platforms.
 
